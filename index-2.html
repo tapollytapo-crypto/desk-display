@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <title>Desk Display</title>
+  <style>
+    body { margin:0; background:#0d0d0d; color:#fff; font-family:-apple-system,Helvetica,Arial,sans-serif; display:-webkit-flex; display:flex; -webkit-flex-direction:column; flex-direction:column; -webkit-justify-content:center; justify-content:center; -webkit-align-items:center; align-items:center; height:100vh; text-align:center; }
+    #traffic-bar { display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; -webkit-justify-content:center; justify-content:center; width:86vw; border-bottom:1px solid #222; padding-bottom:8px; margin-bottom:10px; font-size:1.6vw; color:#ccc; }
+    .trf-left { display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; }
+    .trf-dot { width:1vw; height:1vw; border-radius:50%; margin-right:8px; display:inline-block; }
+    .trf-title { font-weight:700; color:#fff; margin-right:8px; }
+    .trf-note { color:#999; font-size:1.45vw; }
+    .trf-btn { color:#4db8ff; text-decoration:none; border:1px solid #2a3b4c; padding:3px 10px; border-radius:4px; font-size:1.35vw; margin-left:14px; }
+    #time { font-size:11.8vw; font-weight:700; letter-spacing:-2px; line-height:1; }
+    #date { font-size:2.5vw; color:#888; margin:4px 0 10px; }
+    #weather-row { display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; -webkit-justify-content:space-between; justify-content:space-between; width:86vw; margin-bottom:12px; }
+    .side-col { display:-webkit-flex; display:flex; -webkit-flex-direction:column; flex-direction:column; -webkit-justify-content:center; justify-content:center; width:28vw; font-size:1.75vw; color:#aaa; }
+    #sun-box { -webkit-align-items:flex-start; align-items:flex-start; }
+    #hi-lo { -webkit-align-items:flex-end; align-items:flex-end; }
+    .stat-line { display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; margin:2px 0; }
+    .stat-line svg { width:2vw; height:2vw; margin-right:7px; }
+    .hi-val { color:#ff7b72; font-weight:600; margin-left:5px; }
+    .lo-val { color:#79c0ff; font-weight:600; margin-left:5px; }
+    .t-note { font-size:1.35vw; color:#666; margin-left:4px; }
+    #weather { display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; -webkit-justify-content:center; justify-content:center; font-size:4.6vw; color:#4db8ff; }
+    #weather svg { width:5.5vw; height:5.5vw; margin-right:10px; }
+    #forecast { display:-webkit-flex; display:flex; -webkit-justify-content:center; justify-content:center; width:86vw; border-top:1px solid #222; padding-top:8px; margin-bottom:8px; }
+    .day-card { -webkit-flex:1; flex:1; display:-webkit-flex; display:flex; -webkit-flex-direction:column; flex-direction:column; -webkit-align-items:center; align-items:center; }
+    .day-name { font-size:1.75vw; color:#888; margin-bottom:3px; text-transform:uppercase; letter-spacing:1px; }
+    .day-card svg { width:3vw; height:3vw; margin-bottom:3px; }
+    .day-temps { font-size:1.75vw; color:#fff; }
+    .day-low { color:#666; }
+    #fuel-section { display:-webkit-flex; display:flex; -webkit-flex-direction:column; flex-direction:column; -webkit-align-items:flex-start; align-items:flex-start; width:86vw; border-top:1px solid #222; padding-top:8px; }
+    .fuel-row { display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; -webkit-justify-content:flex-start; justify-content:flex-start; width:100%; text-align:left; }
+    .fuel-curr { font-size:1.7vw; color:#ccc; margin-bottom:4px; }
+    .fuel-sub { font-size:1.4vw; color:#777; margin-top:3px; }
+    .fuel-tag { font-size:1.05vw; color:#888; text-transform:uppercase; letter-spacing:1px; border:1px solid #2c2c2c; padding:2px 6px; border-radius:4px; margin-right:14px; width:10.5vw; text-align:center; box-sizing:border-box; }
+    .fuel-tag-curr { color:#4db8ff; border-color:#2a3b4c; }
+    .fuel-item { display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; -webkit-justify-content:flex-start; justify-content:flex-start; width:24vw; }
+    .fuel-item svg { width:1.8vw; height:1.8vw; margin-right:6px; }
+    .fuel-price { color:#fff; font-weight:700; margin-left:5px; }
+    .fuel-sub .fuel-price { color:#aaa; font-weight:600; }
+    .fuel-chg { font-size:1.3vw; margin-left:4px; }
+    .up { color:#ff7b72; } .dn { color:#7ee787; }
+  </style>
+</head>
+<body>
+  <div id="traffic-bar"></div>
+  <div id="time">--:--</div>
+  <div id="date">Loading date...</div>
+  <div id="weather-row">
+    <div id="sun-box" class="side-col"></div>
+    <div id="weather">Loading weather...</div>
+    <div id="hi-lo" class="side-col"></div>
+  </div>
+  <div id="forecast"></div>
+  <div id="fuel-section"></div>
+  <script src="app.js"></script>
+</body>
+</html>
