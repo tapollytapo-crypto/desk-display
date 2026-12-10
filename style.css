@@ -29,10 +29,10 @@ body.night-mode { opacity: 0.35; }
 .trf-slow .trf-c2 { -webkit-animation-delay:-2.75s !important; animation-delay:-2.75s !important; }
 .trf-note { font-weight:700; font-size:1.95vw; }
 .trf-btn { color:#4db8ff; text-decoration:none; border:1px solid #2a3b4c; padding:5px 14px; border-radius:6px; font-size:1.75vw; margin-left:18px; font-weight:600; }
-#time-row { display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; -webkit-justify-content:center; justify-content:center; position:relative; }
-#time { font-size:18vw; font-weight:700; letter-spacing:-3px; line-height:0.95; }
-#mario-stage { display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; cursor:pointer; margin-left:2.2vw; }
-.mario-sprite { width:7.5vw; height:7.5vw; shape-rendering:crispEdges; -webkit-animation:mario-hop 0.75s ease-in-out infinite; animation:mario-hop 0.75s ease-in-out infinite; }
+#time-row { display:-webkit-flex; display:flex; -webkit-align-items:flex-end; align-items:flex-end; -webkit-justify-content:center; justify-content:center; width:94vw; white-space:nowrap; }
+#time { font-size:15.5vw; font-weight:700; letter-spacing:-3px; line-height:0.9; display:inline-block; }
+#mario-stage { display:-webkit-inline-flex; display:inline-flex; -webkit-align-items:center; align-items:center; cursor:pointer; margin-left:2vw; margin-bottom:0.8vw; flex-shrink:0; }
+.mario-sprite { width:6.8vw; height:6.8vw; shape-rendering:crispEdges; -webkit-animation:mario-hop 0.75s ease-in-out infinite; animation:mario-hop 0.75s ease-in-out infinite; }
 #date { font-size:3.8vw; color:#999; margin-top:-1vh; }
 #weather-row { display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; -webkit-justify-content:space-between; justify-content:space-between; width:94vw; }
 .side-col { display:-webkit-flex; display:flex; -webkit-flex-direction:column; flex-direction:column; -webkit-justify-content:center; justify-content:center; width:24vw; font-size:2.4vw; color:#bbb; }
