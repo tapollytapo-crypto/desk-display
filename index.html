@@ -6,75 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <title>Desk Display</title>
-  <style>
-    * { box-sizing: border-box; }
-    body { margin:0; padding:3.5vh 3vw; background:#0d0d0d; color:#fff; font-family:-apple-system,Helvetica,Arial,sans-serif; height:100vh; text-align:center; overflow:hidden; -webkit-transition:opacity 0.5s ease; transition:opacity 0.5s ease; }
-    body.night-mode { opacity: 0.35; }
-    .page { display:-webkit-flex; display:flex; -webkit-flex-direction:column; flex-direction:column; -webkit-justify-content:space-between; justify-content:space-between; -webkit-align-items:center; align-items:center; height:100%; width:100%; }
-    .hidden { display:none !important; }
-    @-webkit-keyframes spin-slow { from { -webkit-transform: rotate(0deg); } to { -webkit-transform: rotate(360deg); } }
-    @keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    @-webkit-keyframes float-drift { 0%, 100% { -webkit-transform: translateY(0px); } 50% { -webkit-transform: translateY(-4px); } }
-    @keyframes float-drift { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
-    @-webkit-keyframes pulse-glow { 0%, 100% { opacity: 1; -webkit-transform: scale(1); } 50% { opacity: 0.65; -webkit-transform: scale(1.06); } }
-    @keyframes pulse-glow { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.65; transform: scale(1.06); } }
-    @-webkit-keyframes trf-move { 0% { left: -12%; } 100% { left: 105%; } }
-    @keyframes trf-move { 0% { left: -12%; } 100% { left: 105%; } }
-    .anim-sun { -webkit-animation: spin-slow 24s linear infinite; animation: spin-slow 24s linear infinite; }
-    .anim-float { -webkit-animation: float-drift 3.5s ease-in-out infinite; animation: float-drift 3.5s ease-in-out infinite; }
-    .anim-pulse { -webkit-animation: pulse-glow 2.2s ease-in-out infinite; animation: pulse-glow 2.2s ease-in-out infinite; }
-    #traffic-bar { display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; -webkit-justify-content:center; justify-content:center; width:94vw; border-bottom:1px solid #222; padding-bottom:1.5vh; font-size:2.1vw; color:#ccc; cursor:pointer; }
-    .trf-left { display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; }
-    .trf-title { font-weight:700; color:#fff; margin-right:12px; }
-    .trf-track { position:relative; width:13vw; height:0.85vw; background:#1c2128; border-radius:99px; overflow:hidden; margin-right:12px; border:1px solid #2a3038; }
-    .trf-car { position:absolute; top:50%; width:1.6vw; height:0.45vw; margin-top:-0.22vw; border-radius:99px; -webkit-animation-name:trf-move; animation-name:trf-move; -webkit-animation-timing-function:linear; animation-timing-function:linear; -webkit-animation-iteration-count:infinite; animation-iteration-count:infinite; }
-    .trf-fast .trf-car { background:#7ee787; box-shadow:0 0 6px #7ee787; -webkit-animation-duration:1.3s; animation-duration:1.3s; }
-    .trf-mod .trf-car { background:#ffa500; box-shadow:0 0 6px #ffa500; -webkit-animation-duration:2.8s; animation-duration:2.8s; }
-    .trf-slow .trf-car { background:#ff7b72; box-shadow:0 0 6px #ff7b72; -webkit-animation-duration:5.5s; animation-duration:5.5s; }
-    .trf-c2 { -webkit-animation-delay:-0.45s !important; animation-delay:-0.45s !important; }
-    .trf-mod .trf-c2 { -webkit-animation-delay:-1.4s !important; animation-delay:-1.4s !important; }
-    .trf-slow .trf-c2 { -webkit-animation-delay:-2.75s !important; animation-delay:-2.75s !important; }
-    .trf-note { font-weight:700; font-size:1.95vw; }
-    .trf-btn { color:#4db8ff; text-decoration:none; border:1px solid #2a3b4c; padding:5px 14px; border-radius:6px; font-size:1.75vw; margin-left:18px; font-weight:600; }
-    #time { font-size:18vw; font-weight:700; letter-spacing:-3px; line-height:0.95; }
-    #date { font-size:3.8vw; color:#999; margin-top:-1vh; }
-    #weather-row { display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; -webkit-justify-content:space-between; justify-content:space-between; width:94vw; }
-    .side-col { display:-webkit-flex; display:flex; -webkit-flex-direction:column; flex-direction:column; -webkit-justify-content:center; justify-content:center; width:24vw; font-size:2.4vw; color:#bbb; }
-    #sun-box { -webkit-align-items:flex-start; align-items:flex-start; }
-    #hi-lo { -webkit-align-items:flex-end; align-items:flex-end; }
-    .stat-line { display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; margin:5px 0; }
-    .stat-line svg { width:2.8vw; height:2.8vw; margin-right:8px; }
-    .hi-val { color:#ff7b72; font-weight:700; margin-left:6px; }
-    .lo-val { color:#79c0ff; font-weight:700; margin-left:6px; }
-    .t-note { font-size:1.9vw; color:#777; margin-left:5px; }
-    #weather { display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; -webkit-justify-content:center; justify-content:center; font-size:4.6vw; font-weight:700; color:#4db8ff; white-space:nowrap; }
-    #weather svg { width:5.8vw; height:5.8vw; margin-right:10px; flex-shrink:0; }
-    .place-txt { color:#fff; font-weight:600; }
-    .green-div { color:#7ee787; font-weight:700; margin:0 10px; }
-    #forecast { display:-webkit-flex; display:flex; -webkit-justify-content:center; justify-content:center; width:94vw; border-top:1px solid #222; padding-top:2vh; }
-    .day-card { -webkit-flex:1; flex:1; display:-webkit-flex; display:flex; -webkit-flex-direction:column; flex-direction:column; -webkit-align-items:center; align-items:center; }
-    .day-name { font-size:2.4vw; color:#999; margin-bottom:8px; text-transform:uppercase; letter-spacing:1px; font-weight:600; }
-    .day-card svg { width:4.6vw; height:4.6vw; margin-bottom:8px; }
-    .day-temps { font-size:2.4vw; color:#fff; font-weight:600; }
-    .day-low { color:#777; font-weight:400; }
-    .nav-btn { background:#161b22; color:#7ee787; border:1px solid #2a3b4c; padding:1.2vh 2.2vw; border-radius:10px; font-size:2.6vw; font-weight:700; cursor:pointer; display:-webkit-inline-flex; display:inline-flex; -webkit-align-items:center; align-items:center; -webkit-align-self:flex-end; align-self:flex-end; }
-    .nav-btn svg { width:2.6vw; height:2.6vw; margin-right:6px; flex-shrink:0; }
-    #btn-to-main { color:#4db8ff; font-size:2.1vw; padding:1.3vh 2.8vw; }
-    #fuel-header { display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; -webkit-justify-content:space-between; justify-content:space-between; width:94vw; border-bottom:1px solid #222; padding-bottom:1.5vh; }
-    .fh-title { font-size:3vw; font-weight:700; color:#fff; }
-    .fh-sub { font-size:1.8vw; color:#888; }
-    #fuel-table { display:-webkit-flex; display:flex; -webkit-flex-direction:column; flex-direction:column; -webkit-justify-content:space-between; justify-content:space-between; width:94vw; -webkit-flex:1; flex:1; padding:1.5vh 0; }
-    .ft-row { display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; -webkit-justify-content:space-between; justify-content:space-between; width:100%; border-bottom:1px solid #181818; padding:1vh 0; }
-    .ft-head { border-bottom:1px solid #2a2a2a; padding-bottom:1.2vh; font-size:2.2vw; font-weight:700; color:#ccc; }
-    .ft-curr { background:#141920; border-radius:8px; padding:1.3vh 1vw; border-bottom:none; }
-    .ft-est { border-bottom:1px dashed #2a3b4c; padding-bottom:1.2vh; }
-    .ft-date { width:24vw; text-align:left; font-size:2vw; color:#999; display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; }
-    .ft-badge { font-size:1.2vw; text-transform:uppercase; padding:2px 7px; border-radius:4px; margin-left:8px; border:1px solid #333; color:#aaa; }
-    .ft-badge-curr { color:#4db8ff; border-color:#2a3b4c; }
-    .ft-col { width:22vw; text-align:left; font-size:2.3vw; font-weight:700; display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; }
-    .ft-col svg { width:2.3vw; height:2.3vw; margin-right:8px; }
-    .ft-chg { font-size:1.65vw; font-weight:500; margin-left:7px; color:#888; }
-  </style>
+  <link id="css-link" rel="stylesheet" href="style.css">
 </head>
 <body>
   <div id="page-main" class="page">
@@ -87,24 +19,41 @@
       <div id="hi-lo" class="side-col"></div>
     </div>
     <div id="forecast"></div>
-    <button id="btn-to-fuel" class="nav-btn">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#ffa500" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M1 22h16"/><path d="M15 10h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V9l-3-3"/><rect x="6" y="7" width="6" height="4"/></svg>
-      <span>&#8369;</span>
-    </button>
+    <div class="btn-bar">
+      <button id="btn-to-express" class="nav-btn" style="color:#4db8ff;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#4db8ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19L8 5M20 19L16 5M12 7v3M12 14v3"/></svg>
+        <span>NLEX / SCTEX</span>
+      </button>
+      <button id="btn-to-fuel" class="nav-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ffa500" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M1 22h16"/><path d="M15 10h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V9l-3-3"/><rect x="6" y="7" width="6" height="4"/></svg>
+        <span>&#8369;</span>
+      </button>
+    </div>
   </div>
 
   <div id="page-fuel" class="page hidden">
-    <div id="fuel-header">
-      <div class="fh-title">Tarlac Pump Price History</div>
-      <div class="fh-sub">PHP / Liter &bull; Weekly DOE Adjustments</div>
+    <div class="pg-header">
+      <div class="pg-title">Tarlac Pump Price History</div>
+      <div class="pg-sub">PHP / Liter &bull; Weekly DOE Adjustments</div>
     </div>
     <div id="fuel-table"></div>
-    <button id="btn-to-main" class="nav-btn">&larr; Back</button>
+    <button id="btn-fuel-back" class="nav-btn back-btn">&larr; Back</button>
+  </div>
+
+  <div id="page-express" class="page hidden">
+    <div class="pg-header">
+      <div class="pg-title">NLEX &amp; SCTEX Traffic Summary</div>
+      <div class="pg-sub">Corridor Flow &amp; Expressway Alerts</div>
+    </div>
+    <div id="express-body"></div>
+    <button id="btn-exp-back" class="nav-btn back-btn">&larr; Back</button>
   </div>
 
   <script>
+    var t = new Date().getTime();
+    document.getElementById('css-link').href = 'style.css?t=' + t;
     var s = document.createElement('script');
-    s.src = 'app.js?t=' + new Date().getTime();
+    s.src = 'app.js?t=' + t;
     document.body.appendChild(s);
   </script>
 </body>
