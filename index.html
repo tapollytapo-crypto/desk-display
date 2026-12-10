@@ -52,9 +52,15 @@
   <script>
     var t = new Date().getTime();
     document.getElementById('css-link').href = 'style.css?t=' + t;
-    var s = document.createElement('script');
-    s.src = 'app.js?t=' + t;
-    document.body.appendChild(s);
+    var files = ['data.js', 'weather.js', 'app.js'], idx = 0;
+    function loadNext() {
+      if (idx >= files.length) return;
+      var s = document.createElement('script');
+      s.src = files[idx++] + '?t=' + t;
+      s.onload = loadNext;
+      document.body.appendChild(s);
+    }
+    loadNext();
   </script>
 </body>
 </html>
