@@ -1,3 +1,5 @@
+var gpsLat = 15.48, gpsLon = 120.59, gpsPlace = PLACE;
+
 function fmtT(s, sh) {
   var p = s.split('T')[1].split(':'), h = parseInt(p[0], 10), ap = h >= 12 ? 'PM' : 'AM';
   return sh ? (((h % 12) || 12) + ' ' + ap) : (((h % 12) || 12) + ':' + p[1] + ' ' + ap);
@@ -11,13 +13,28 @@ function icon(c, day) {
   return '[svg class="anim-pulse" ' + o + ' stroke="#FFA500"][path d="M19 16.9A5 5 0 0 0 18 7h-1.26a8 8 0 1 0-11.62 9"/][polyline points="13 11 9 17 15 17 11 23"/][/svg]';
 }
 
-function updateWeather() {
+function fetchPlaceName(lat, lon, done) {
   var x = new XMLHttpRequest();
-  x.open('GET', 'https://api.open-meteo' + '.com' + '/v1/forecast?latitude=15.48&longitude=120.59&current=temperature_2m,weather_code,is_day&hourly=temperature_2m&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone=auto&forecast_days=6', true);
+  x.open('GET', 'https://nominatim.openstreetmap' + '.org' + '/reverse?format=json&lat=' + lat + '&lon=' + lon + '&zoom=14', true);
+  x.onreadystatechange = function() {
+    if (x.readyState === 4) {
+      if (x.status === 200) {
+        var r = JSON.parse(x.responseText), a = r.address || {};
+        gpsPlace = a.suburb || a.neighbourhood || a.village || a.town || a.city || a.municipality || PLACE;
+      }
+      done();
+    }
+  };
+  x.send();
+}
+
+function fetchForecast(lat, lon) {
+  var x = new XMLHttpRequest();
+  x.open('GET', 'https://api.open-meteo' + '.com' + '/v1/forecast?latitude=' + lat + '&longitude=' + lon + '&current=temperature_2m,weather_code,is_day&hourly=temperature_2m&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone=auto&forecast_days=6', true);
   x.onreadystatechange = function() {
     if (x.readyState === 4 && x.status === 200) {
       var d = JSON.parse(x.responseText), o = 'viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
-      document.getElementById('weather').innerHTML = htm(icon(d.current.weather_code, d.current.is_day) + '[span]' + Math.round(d.current.temperature_2m) + '&deg;C[/span][span class="green-div"]/[/span][span class="place-txt"]' + PLACE + '[/span]');
+      document.getElementById('weather').innerHTML = htm(icon(d.current.weather_code, d.current.is_day) + '[span]' + Math.round(d.current.temperature_2m) + '&deg;C[/span][span class="green-div"]/[/span][span class="place-txt"]' + gpsPlace + '[/span]');
       document.getElementById('sun-box').innerHTML = htm('[div class="stat-line"][svg ' + o + ' stroke="#FFA500"][path d="M17 18a5 5 0 0 0-10 0M12 2v7M4.22 10.22l1.42 1.42M1 18h2M21 18h2M18.36 11.64l1.42-1.42M23 22H1"/][polyline points="8 6 12 2 16 6"/][/svg][span]' + fmtT(d.daily.sunrise[0]) + '[/span][/div][div class="stat-line"][svg ' + o + ' stroke="#FF6B6B"][path d="M17 18a5 5 0 0 0-10 0M12 9V2M4.22 10.22l1.42 1.42M1 18h2M21 18h2M18.36 11.64l1.42-1.42M23 22H1"/][polyline points="16 5 12 9 8 5"/][/svg][span]' + fmtT(d.daily.sunset[0]) + '[/span][/div]');
       var maxI = 0, minI = 0, ht = d.hourly.temperature_2m;
       for (var j = 1; j < 24; j++) { if (ht[j] > ht[maxI]) maxI = j; if (ht[j] < ht[minI]) minI = j; }
@@ -31,4 +48,18 @@ function updateWeather() {
     }
   };
   x.send();
+}
+
+function updateWeather() {
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(function(pos) {
+      gpsLat = pos.coords.latitude.toFixed(4);
+      gpsLon = pos.coords.longitude.toFixed(4);
+      fetchPlaceName(gpsLat, gpsLon, function() { fetchForecast(gpsLat, gpsLon); });
+    }, function() {
+      fetchForecast(gpsLat, gpsLon);
+    }, { timeout: 8000 });
+  } else {
+    fetchForecast(gpsLat, gpsLon);
+  }
 }
