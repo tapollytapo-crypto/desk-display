@@ -73,7 +73,7 @@ function renderFuel() {
 
 function updateClock() {
   var d = new Date(), h = d.getHours(), m = d.getMinutes(), s = d.getSeconds(), ap = h >= 12 ? 'PM' : 'AM';
-  document.getElementById('time').innerHTML = htm(((h % 12) || 12) + '[span style="visibility:' + (s % 2 === 0 ? 'visible' : 'hidden') + ';"]' + ':' + '[/span]' + (m < 10 ? '0' + m : m) + ' ' + ap);
+  document.getElementById('time').innerHTML = ((h % 12) || 12) + ':' + (m < 10 ? '0' + m : m) + ' ' + ap;
   var days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], mos = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   document.getElementById('date').innerHTML = days[d.getDay()] + ', ' + mos[d.getMonth()] + ' ' + d.getDate();
   if (m === 0 && s === 0) { manualMode = null; applyDisplayState(); }
@@ -86,10 +86,10 @@ function fmtTime(s, sh) {
 
 function icon(c, day) {
   var o = 'viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
-  if (c <= 1) return day ? '[svg ' + o + ' stroke="#FFD700"][circle cx="12" cy="12" r="5"/][path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/][/svg]' : '[svg ' + o + ' stroke="#F4F6F0"][path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/][/svg]';
-  if (c <= 48) return '[svg ' + o + ' stroke="#B0C4DE"][path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/][/svg]';
-  if (c <= 82) return '[svg ' + o + ' stroke="#4DB8FF"][path d="M16 13v8M8 13v8M12 15v8M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"/][/svg]';
-  return '[svg ' + o + ' stroke="#FFA500"][path d="M19 16.9A5 5 0 0 0 18 7h-1.26a8 8 0 1 0-11.62 9"/][polyline points="13 11 9 17 15 17 11 23"/][/svg]';
+  if (c <= 1) return day ? '[svg class="anim-sun" ' + o + ' stroke="#FFD700"][circle cx="12" cy="12" r="5"/][path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/][/svg]' : '[svg class="anim-float" ' + o + ' stroke="#F4F6F0"][path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/][/svg]';
+  if (c <= 48) return '[svg class="anim-float" ' + o + ' stroke="#B0C4DE"][path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/][/svg]';
+  if (c <= 82) return '[svg class="anim-float" ' + o + ' stroke="#4DB8FF"][path d="M16 13v8M8 13v8M12 15v8M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"/][/svg]';
+  return '[svg class="anim-pulse" ' + o + ' stroke="#FFA500"][path d="M19 16.9A5 5 0 0 0 18 7h-1.26a8 8 0 1 0-11.62 9"/][polyline points="13 11 9 17 15 17 11 23"/][/svg]';
 }
 
 function updateWeather() {
