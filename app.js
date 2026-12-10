@@ -31,7 +31,7 @@ function renderTraffic() {
   document.getElementById('traffic-bar').innerHTML = htm(
     '[div class="trf-left"][span class="trf-dot" style="background:' + (rush ? '#ff7b72' : '#ffa500') + '"][/span]' +
     '[span class="trf-title"]Agana Bridge:[/span]' +
-    '[span class="trf-note"]' + (rush ? 'Heavy rush-hour buildup' : 'Moderate flow') + ' &bull; Light vehicles only (Bailey Bridge)[/span][/div]' +
+    '[span class="trf-note"]' + (rush ? 'Heavy rush-hour buildup' : 'Moderate flow') + '[/span][/div]' +
     '[a class="trf-btn" href="' + mapUrl + '" target="_blank"]Live Map[/a]'
   );
 }
