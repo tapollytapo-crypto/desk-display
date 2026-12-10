@@ -4,6 +4,22 @@ var FUEL = [
   { n: 'Diesel',   c: '83.84', g: '+1.30', p: '82.54', nx: '80.24', nxg: '-3.60', k: '#ffa500' }
 ];
 
+var NIGHT_START = 20; // 8:00 PM (24-hour format)
+var NIGHT_END = 6;    // 6:00 AM (24-hour format)
+var manualDim = null;
+
+function checkNightMode() {
+  var hr = new Date().getHours();
+  var isNight = (hr >= NIGHT_START || hr < NIGHT_END);
+  if (manualDim !== null) isNight = manualDim;
+  document.body.className = isNight ? 'night-mode' : '';
+}
+
+document.getElementById('time').onclick = function() {
+  manualDim = (document.body.className !== 'night-mode');
+  checkNightMode();
+};
+
 function renderTraffic() {
   var hr = new Date().getHours();
   var rush = (hr >= 7 && hr <= 9) || (hr >= 16 && hr <= 19);
@@ -38,6 +54,7 @@ function updateClock() {
   var days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   var mos = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   document.getElementById('date').innerHTML = days[d.getDay()] + ', ' + mos[d.getMonth()] + ' ' + d.getDate();
+  if (m === 0 && d.getSeconds() === 0) { manualDim = null; checkNightMode(); }
 }
 
 function fmtTime(s, sh) {
@@ -80,6 +97,7 @@ function updateWeather() {
   x.send();
 }
 
+checkNightMode();
 renderTraffic();
 renderFuel();
 updateClock();
