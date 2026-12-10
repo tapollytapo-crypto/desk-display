@@ -12,6 +12,15 @@
     body.night-mode { opacity: 0.35; }
     .page { display:-webkit-flex; display:flex; -webkit-flex-direction:column; flex-direction:column; -webkit-justify-content:space-between; justify-content:space-between; -webkit-align-items:center; align-items:center; height:100%; width:100%; }
     .hidden { display:none !important; }
+    @-webkit-keyframes spin-slow { from { -webkit-transform: rotate(0deg); } to { -webkit-transform: rotate(360deg); } }
+    @keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @-webkit-keyframes float-drift { 0%, 100% { -webkit-transform: translateY(0px); } 50% { -webkit-transform: translateY(-4px); } }
+    @keyframes float-drift { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
+    @-webkit-keyframes pulse-glow { 0%, 100% { opacity: 1; -webkit-transform: scale(1); } 50% { opacity: 0.65; -webkit-transform: scale(1.06); } }
+    @keyframes pulse-glow { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.65; transform: scale(1.06); } }
+    .anim-sun { -webkit-animation: spin-slow 24s linear infinite; animation: spin-slow 24s linear infinite; }
+    .anim-float { -webkit-animation: float-drift 3.5s ease-in-out infinite; animation: float-drift 3.5s ease-in-out infinite; }
+    .anim-pulse { -webkit-animation: pulse-glow 2.2s ease-in-out infinite; animation: pulse-glow 2.2s ease-in-out infinite; }
     #traffic-bar { display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; -webkit-justify-content:center; justify-content:center; width:94vw; border-bottom:1px solid #222; padding-bottom:1.5vh; font-size:2.1vw; color:#ccc; }
     .trf-left { display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; }
     .trf-dot { width:1.3vw; height:1.3vw; border-radius:50%; margin-right:10px; display:inline-block; }
@@ -40,7 +49,6 @@
     .day-temps { font-size:2.4vw; color:#fff; font-weight:600; }
     .day-low { color:#777; font-weight:400; }
     .nav-btn { background:#161b22; color:#4db8ff; border:1px solid #2a3b4c; padding:1.4vh 3.5vw; border-radius:8px; font-size:2.2vw; font-weight:700; cursor:pointer; display:-webkit-inline-flex; display:inline-flex; -webkit-align-items:center; align-items:center; }
-    .nav-btn svg { width:2.4vw; height:2.4vw; margin-right:10px; }
     #fuel-header { display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; -webkit-justify-content:space-between; justify-content:space-between; width:94vw; border-bottom:1px solid #222; padding-bottom:1.5vh; }
     .fh-title { font-size:3vw; font-weight:700; color:#fff; }
     .fh-sub { font-size:1.8vw; color:#888; }
