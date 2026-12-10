@@ -86,7 +86,8 @@ function renderFuel() {
 function updateClock() {
   var d = new Date(), h = d.getHours(), m = d.getMinutes(), s = d.getSeconds();
   document.getElementById('time').innerHTML = ((h % 12) || 12) + ':' + (m < 10 ? '0' + m : m);
-  document.getElementById('date').innerHTML = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getDay()] + ', ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()] + ' ' + d.getDate();
+  document.getElementById('day-txt').innerHTML = ['SUN','MON','TUE','WED','THU','FRI','SAT'][d.getDay()];
+  document.getElementById('date-txt').innerHTML = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()] + ' ' + d.getDate();
   if (m === 0 && s === 0) { manMode = null; manTrf = null; applyDisplayState(); renderTraffic(); renderExpress(); renderMario(true); }
 }
 
