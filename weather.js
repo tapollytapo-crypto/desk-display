@@ -1,0 +1,34 @@
+function fmtT(s, sh) {
+  var p = s.split('T')[1].split(':'), h = parseInt(p[0], 10), ap = h >= 12 ? 'PM' : 'AM';
+  return sh ? (((h % 12) || 12) + ' ' + ap) : (((h % 12) || 12) + ':' + p[1] + ' ' + ap);
+}
+
+function icon(c, day) {
+  var o = 'viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+  if (c <= 1) return day ? '[svg class="anim-sun" ' + o + ' stroke="#FFD700"][circle cx="12" cy="12" r="5"/][path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/][/svg]' : '[svg class="anim-float" ' + o + ' stroke="#F4F6F0"][path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/][/svg]';
+  if (c <= 48) return '[svg class="anim-float" ' + o + ' stroke="#B0C4DE"][path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/][/svg]';
+  if (c <= 82) return '[svg class="anim-float" ' + o + ' stroke="#4DB8FF"][path d="M16 13v8M8 13v8M12 15v8M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"/][/svg]';
+  return '[svg class="anim-pulse" ' + o + ' stroke="#FFA500"][path d="M19 16.9A5 5 0 0 0 18 7h-1.26a8 8 0 1 0-11.62 9"/][polyline points="13 11 9 17 15 17 11 23"/][/svg]';
+}
+
+function updateWeather() {
+  var x = new XMLHttpRequest();
+  x.open('GET', 'https://api.open-meteo' + '.com' + '/v1/forecast?latitude=15.48&longitude=120.59&current=temperature_2m,weather_code,is_day&hourly=temperature_2m&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone=auto&forecast_days=6', true);
+  x.onreadystatechange = function() {
+    if (x.readyState === 4 && x.status === 200) {
+      var d = JSON.parse(x.responseText), o = 'viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+      document.getElementById('weather').innerHTML = htm(icon(d.current.weather_code, d.current.is_day) + '[span]' + Math.round(d.current.temperature_2m) + '&deg;C[/span][span class="green-div"]/[/span][span class="place-txt"]' + PLACE + '[/span]');
+      document.getElementById('sun-box').innerHTML = htm('[div class="stat-line"][svg ' + o + ' stroke="#FFA500"][path d="M17 18a5 5 0 0 0-10 0M12 2v7M4.22 10.22l1.42 1.42M1 18h2M21 18h2M18.36 11.64l1.42-1.42M23 22H1"/][polyline points="8 6 12 2 16 6"/][/svg][span]' + fmtT(d.daily.sunrise[0]) + '[/span][/div][div class="stat-line"][svg ' + o + ' stroke="#FF6B6B"][path d="M17 18a5 5 0 0 0-10 0M12 9V2M4.22 10.22l1.42 1.42M1 18h2M21 18h2M18.36 11.64l1.42-1.42M23 22H1"/][polyline points="16 5 12 9 8 5"/][/svg][span]' + fmtT(d.daily.sunset[0]) + '[/span][/div]');
+      var maxI = 0, minI = 0, ht = d.hourly.temperature_2m;
+      for (var j = 1; j < 24; j++) { if (ht[j] > ht[maxI]) maxI = j; if (ht[j] < ht[minI]) minI = j; }
+      document.getElementById('hi-lo').innerHTML = htm('[div class="stat-line"]High [span class="hi-val"]' + Math.round(d.daily.temperature_2m_max[0]) + '&deg;[/span][span class="t-note"](' + fmtT(d.hourly.time[maxI], true) + ')[/span][/div][div class="stat-line"]Low [span class="lo-val"]' + Math.round(d.daily.temperature_2m_min[0]) + '&deg;[/span][span class="t-note"](' + fmtT(d.hourly.time[minI], true) + ')[/span][/div]');
+      var sd = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], h = '';
+      for (var i = 1; i <= 5; i++) {
+        var dp = d.daily.time[i].split('-'), dt = new Date(dp[0], dp[1] - 1, dp[2]);
+        h += '[div class="day-card"][div class="day-name"]' + sd[dt.getDay()] + '[/div]' + icon(d.daily.weather_code[i], 1) + '[div class="day-temps"]' + Math.round(d.daily.temperature_2m_max[i]) + '&deg; [span class="day-low"]/ ' + Math.round(d.daily.temperature_2m_min[i]) + '&deg;[/span][/div][/div]';
+      }
+      document.getElementById('forecast').innerHTML = htm(h);
+    }
+  };
+  x.send();
+}
