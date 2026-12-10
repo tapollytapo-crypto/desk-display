@@ -4,6 +4,7 @@ var FUEL = [
   { n: 'Diesel',   c: '83.84', g: '+1.30', p: '82.54', nx: '80.24', nxg: '-3.60', k: '#ffa500' }
 ];
 
+var PLACE_NAME = 'Tarlac City';
 var NIGHT_START = 20; // 8:00 PM (24-hour format)
 var NIGHT_END = 6;    // 6:00 AM (24-hour format)
 var manualDim = null;
@@ -53,7 +54,7 @@ function updateClock() {
   document.getElementById('time').innerHTML = ((h % 12) || 12) + ':' + (m < 10 ? '0' + m : m) + ' ' + ap;
   var days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   var mos = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  document.getElementById('date').innerHTML = days[d.getDay()] + ', ' + mos[d.getMonth()] + ' ' + d.getDate();
+  document.getElementById('date').innerHTML = days[d.getDay()] + ', ' + mos[d.getMonth()] + ' ' + d.getDate() + ' &bull; ' + PLACE_NAME;
   if (m === 0 && d.getSeconds() === 0) { manualDim = null; checkNightMode(); }
 }
 
