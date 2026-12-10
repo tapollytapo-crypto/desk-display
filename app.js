@@ -1,7 +1,7 @@
 var FUEL = [
-  { n: 'Unleaded', c: '68.76', g: '+2.90', p: '65.86', nx: '68.95', nxg: '+0.19', k: '#7ee787' },
-  { n: 'Premium',  c: '70.68', g: '+2.90', p: '67.78', nx: '70.87', nxg: '+0.19', k: '#ff7b72' },
-  { n: 'Diesel',   c: '83.84', g: '+1.30', p: '82.54', nx: '80.24', nxg: '-3.60', k: '#ffa500' }
+  { n: 'Unleaded', c: '68.76', p: '65.86', nx: '68.95', k: '#7ee787' },
+  { n: 'Premium',  c: '70.68', p: '67.78', nx: '70.87', k: '#ff7b72' },
+  { n: 'Diesel',   c: '83.84', p: '82.54', nx: '80.24', k: '#ffa500' }
 ];
 var PLACE_NAME = 'Tarlac City';
 var NIGHT_START = 20;
@@ -43,9 +43,9 @@ function renderFuel() {
   for (var i = 0; i < FUEL.length; i++) {
     var f = FUEL[i];
     var svg = '[svg viewBox="0 0 24 24" fill="none" stroke="' + f.k + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"][path d="M3 22V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/][path d="M1 22h16"/][path d="M15 10h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V9l-3-3"/][rect x="6" y="7" width="6" height="4"/][/svg]';
-    ch += '[div class="fuel-item"]' + svg + f.n + ' [span class="fuel-price"]&#8369;' + f.c + '[/span][span class="fuel-chg ' + (f.g.charAt(0) === '-' ? 'dn' : 'up') + '"](' + f.g + ')[/span][/div]';
+    ch += '[div class="fuel-item"]' + svg + f.n + ' [span class="fuel-price"]&#8369;' + f.c + '[/span][/div]';
     ph += '[div class="fuel-item"]' + f.n + ' [span class="fuel-price"]&#8369;' + f.p + '[/span][/div]';
-    nh += '[div class="fuel-item"]' + f.n + ' [span class="fuel-price"]&#8369;' + f.nx + '[/span][span class="fuel-chg ' + (f.nxg.charAt(0) === '-' ? 'dn' : 'up') + '"](' + f.nxg + ')[/span][/div]';
+    nh += '[div class="fuel-item"]' + f.n + ' [span class="fuel-price"]&#8369;' + f.nx + '[/span][/div]';
   }
   document.getElementById('fuel-section').innerHTML = htm(
     '[div class="fuel-row fuel-curr"]' + ch + '[/div]' +
