@@ -1,8 +1,8 @@
 var DOG_PICS = [
-  'dog1.jpg',
-  'dog2.jpg',
-  'dog3.jpg',
-  'dog4.jpg'
+  'dog1.png',
+  'dog2.png',
+  'dog3.png',
+  'dog4.png'
 ];
 
 var curDog = Math.floor(Math.random() * DOG_PICS.length);
