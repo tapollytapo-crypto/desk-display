@@ -54,7 +54,7 @@ function updateClock() {
   document.getElementById('time').innerHTML = ((h % 12) || 12) + ':' + (m < 10 ? '0' + m : m) + ' ' + ap;
   var days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   var mos = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  document.getElementById('date').innerHTML = days[d.getDay()] + ', ' + mos[d.getMonth()] + ' ' + d.getDate() + ' &bull; ' + PLACE_NAME;
+  document.getElementById('date').innerHTML = days[d.getDay()] + ', ' + mos[d.getMonth()] + ' ' + d.getDate() + ' / ' + PLACE_NAME;
   if (m === 0 && d.getSeconds() === 0) { manualDim = null; checkNightMode(); }
 }
 
