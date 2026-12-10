@@ -8,60 +8,78 @@
   <title>Desk Display</title>
   <style>
     * { box-sizing: border-box; }
-    body { margin:0; padding:3.5vh 3vw; background:#0d0d0d; color:#fff; font-family:-apple-system,Helvetica,Arial,sans-serif; display:-webkit-flex; display:flex; -webkit-flex-direction:column; flex-direction:column; -webkit-justify-content:space-between; justify-content:space-between; -webkit-align-items:center; align-items:center; height:100vh; text-align:center; overflow:hidden; -webkit-transition:opacity 0.5s ease; transition:opacity 0.5s ease; }
+    body { margin:0; padding:3.5vh 3vw; background:#0d0d0d; color:#fff; font-family:-apple-system,Helvetica,Arial,sans-serif; height:100vh; text-align:center; overflow:hidden; -webkit-transition:opacity 0.5s ease; transition:opacity 0.5s ease; }
     body.night-mode { opacity: 0.35; }
+    .page { display:-webkit-flex; display:flex; -webkit-flex-direction:column; flex-direction:column; -webkit-justify-content:space-between; justify-content:space-between; -webkit-align-items:center; align-items:center; height:100%; width:100%; }
+    .hidden { display:none !important; }
     #traffic-bar { display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; -webkit-justify-content:center; justify-content:center; width:94vw; border-bottom:1px solid #222; padding-bottom:1.5vh; font-size:2.1vw; color:#ccc; }
     .trf-left { display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; }
     .trf-dot { width:1.3vw; height:1.3vw; border-radius:50%; margin-right:10px; display:inline-block; }
     .trf-title { font-weight:700; color:#fff; margin-right:8px; }
     .trf-note { color:#aaa; font-size:1.9vw; }
     .trf-btn { color:#4db8ff; text-decoration:none; border:1px solid #2a3b4c; padding:5px 14px; border-radius:6px; font-size:1.75vw; margin-left:16px; font-weight:600; }
-    #time { font-size:16.5vw; font-weight:700; letter-spacing:-3px; line-height:0.95; }
-    #date { font-size:3.5vw; color:#999; margin-top:-1vh; }
+    #time { font-size:18vw; font-weight:700; letter-spacing:-3px; line-height:0.95; }
+    #date { font-size:3.8vw; color:#999; margin-top:-1vh; }
     #weather-row { display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; -webkit-justify-content:space-between; justify-content:space-between; width:94vw; }
-    .side-col { display:-webkit-flex; display:flex; -webkit-flex-direction:column; flex-direction:column; -webkit-justify-content:center; justify-content:center; width:24vw; font-size:2.3vw; color:#bbb; }
+    .side-col { display:-webkit-flex; display:flex; -webkit-flex-direction:column; flex-direction:column; -webkit-justify-content:center; justify-content:center; width:24vw; font-size:2.4vw; color:#bbb; }
     #sun-box { -webkit-align-items:flex-start; align-items:flex-start; }
     #hi-lo { -webkit-align-items:flex-end; align-items:flex-end; }
-    .stat-line { display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; margin:4px 0; }
-    .stat-line svg { width:2.6vw; height:2.6vw; margin-right:8px; }
+    .stat-line { display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; margin:5px 0; }
+    .stat-line svg { width:2.8vw; height:2.8vw; margin-right:8px; }
     .hi-val { color:#ff7b72; font-weight:700; margin-left:6px; }
     .lo-val { color:#79c0ff; font-weight:700; margin-left:6px; }
-    .t-note { font-size:1.8vw; color:#777; margin-left:5px; }
-    #weather { display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; -webkit-justify-content:center; justify-content:center; font-size:4.4vw; font-weight:700; color:#4db8ff; white-space:nowrap; }
-    #weather svg { width:5.5vw; height:5.5vw; margin-right:10px; flex-shrink:0; }
+    .t-note { font-size:1.9vw; color:#777; margin-left:5px; }
+    #weather { display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; -webkit-justify-content:center; justify-content:center; font-size:4.6vw; font-weight:700; color:#4db8ff; white-space:nowrap; }
+    #weather svg { width:5.8vw; height:5.8vw; margin-right:10px; flex-shrink:0; }
     .place-txt { color:#fff; font-weight:600; }
     .green-div { color:#7ee787; font-weight:700; margin:0 10px; }
-    #forecast { display:-webkit-flex; display:flex; -webkit-justify-content:center; justify-content:center; width:94vw; border-top:1px solid #222; padding-top:1.5vh; }
+    #forecast { display:-webkit-flex; display:flex; -webkit-justify-content:center; justify-content:center; width:94vw; border-top:1px solid #222; padding-top:2vh; }
     .day-card { -webkit-flex:1; flex:1; display:-webkit-flex; display:flex; -webkit-flex-direction:column; flex-direction:column; -webkit-align-items:center; align-items:center; }
-    .day-name { font-size:2.3vw; color:#999; margin-bottom:6px; text-transform:uppercase; letter-spacing:1px; font-weight:600; }
-    .day-card svg { width:4.2vw; height:4.2vw; margin-bottom:6px; }
-    .day-temps { font-size:2.3vw; color:#fff; font-weight:600; }
+    .day-name { font-size:2.4vw; color:#999; margin-bottom:8px; text-transform:uppercase; letter-spacing:1px; font-weight:600; }
+    .day-card svg { width:4.6vw; height:4.6vw; margin-bottom:8px; }
+    .day-temps { font-size:2.4vw; color:#fff; font-weight:600; }
     .day-low { color:#777; font-weight:400; }
-    #fuel-section { display:-webkit-flex; display:flex; -webkit-flex-direction:column; flex-direction:column; -webkit-align-items:flex-start; align-items:flex-start; width:94vw; border-top:1px solid #222; padding-top:1.5vh; }
-    .fuel-row { display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; -webkit-justify-content:space-between; justify-content:space-between; width:100%; text-align:left; }
-    .fuel-curr { font-size:2.35vw; color:#ddd; margin-bottom:8px; }
-    .fuel-sub { font-size:2vw; color:#888; margin-top:6px; }
-    .fuel-tag { font-size:1.35vw; color:#999; text-transform:uppercase; letter-spacing:1px; border:1px solid #333; padding:4px 8px; border-radius:5px; width:12vw; text-align:center; font-weight:600; }
-    .fuel-tag-curr { color:#4db8ff; border-color:#2a3b4c; }
-    .fuel-item { display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; -webkit-justify-content:flex-start; justify-content:flex-start; width:26.5vw; }
-    .fuel-item svg { width:2.4vw; height:2.4vw; margin-right:7px; flex-shrink:0; }
-    .fuel-price { color:#fff; font-weight:700; margin-left:6px; }
-    .fuel-sub .fuel-price { color:#bbb; font-weight:600; }
-    .fuel-chg { font-size:1.75vw; margin-left:5px; }
-    .up { color:#ff7b72; } .dn { color:#7ee787; }
+    .nav-btn { background:#161b22; color:#4db8ff; border:1px solid #2a3b4c; padding:1.4vh 3.5vw; border-radius:8px; font-size:2.2vw; font-weight:700; cursor:pointer; display:-webkit-inline-flex; display:inline-flex; -webkit-align-items:center; align-items:center; }
+    .nav-btn svg { width:2.4vw; height:2.4vw; margin-right:10px; }
+    #fuel-header { display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; -webkit-justify-content:space-between; justify-content:space-between; width:94vw; border-bottom:1px solid #222; padding-bottom:1.5vh; }
+    .fh-title { font-size:3vw; font-weight:700; color:#fff; }
+    .fh-sub { font-size:1.8vw; color:#888; }
+    #fuel-table { display:-webkit-flex; display:flex; -webkit-flex-direction:column; flex-direction:column; -webkit-justify-content:space-between; justify-content:space-between; width:94vw; -webkit-flex:1; flex:1; padding:1.5vh 0; }
+    .ft-row { display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; -webkit-justify-content:space-between; justify-content:space-between; width:100%; border-bottom:1px solid #181818; padding:1vh 0; }
+    .ft-head { border-bottom:1px solid #2a2a2a; padding-bottom:1.2vh; font-size:2.2vw; font-weight:700; color:#ccc; }
+    .ft-curr { background:#141920; border-radius:8px; padding:1.3vh 1vw; border-bottom:none; }
+    .ft-est { border-bottom:1px dashed #2a3b4c; padding-bottom:1.2vh; }
+    .ft-date { width:24vw; text-align:left; font-size:2vw; color:#999; display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; }
+    .ft-badge { font-size:1.2vw; text-transform:uppercase; padding:2px 7px; border-radius:4px; margin-left:8px; border:1px solid #333; color:#aaa; }
+    .ft-badge-curr { color:#4db8ff; border-color:#2a3b4c; }
+    .ft-col { width:22vw; text-align:left; font-size:2.3vw; font-weight:700; display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; }
+    .ft-col svg { width:2.3vw; height:2.3vw; margin-right:8px; }
+    .ft-chg { font-size:1.65vw; font-weight:500; margin-left:7px; color:#888; }
   </style>
 </head>
 <body>
-  <div id="traffic-bar"></div>
-  <div id="time">--:--</div>
-  <div id="date">Loading date...</div>
-  <div id="weather-row">
-    <div id="sun-box" class="side-col"></div>
-    <div id="weather">Loading weather...</div>
-    <div id="hi-lo" class="side-col"></div>
+  <div id="page-main" class="page">
+    <div id="traffic-bar"></div>
+    <div id="time">--:--</div>
+    <div id="date">Loading date...</div>
+    <div id="weather-row">
+      <div id="sun-box" class="side-col"></div>
+      <div id="weather">Loading weather...</div>
+      <div id="hi-lo" class="side-col"></div>
+    </div>
+    <div id="forecast"></div>
+    <button id="btn-to-fuel" class="nav-btn">Fuel Prices &amp; History &rarr;</button>
   </div>
-  <div id="forecast"></div>
-  <div id="fuel-section"></div>
+
+  <div id="page-fuel" class="page hidden">
+    <div id="fuel-header">
+      <div class="fh-title">Tarlac Pump Price History</div>
+      <div class="fh-sub">PHP / Liter &bull; Weekly DOE Adjustments</div>
+    </div>
+    <div id="fuel-table"></div>
+    <button id="btn-to-main" class="nav-btn">&larr; Back to Clock</button>
+  </div>
+
   <script>
     var s = document.createElement('script');
     s.src = 'app.js?t=' + new Date().getTime();
