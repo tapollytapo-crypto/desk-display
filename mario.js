@@ -1,6 +1,5 @@
 var MARIO_CAST = [
   {
-    name: 'Mario',
     pal: { R:'#ff3b30', S:'#ffcc99', H:'#6b3e26', B:'#2b7de9', Y:'#ffd700' },
     grid: [
       '...RRRRR....',
@@ -18,7 +17,6 @@ var MARIO_CAST = [
     ]
   },
   {
-    name: 'Luigi',
     pal: { G:'#34c759', S:'#ffcc99', H:'#5c3317', B:'#2b7de9', Y:'#ffd700' },
     grid: [
       '...GGGGG....',
@@ -36,7 +34,6 @@ var MARIO_CAST = [
     ]
   },
   {
-    name: 'Toad',
     pal: { W:'#ffffff', R:'#ff3b30', S:'#ffcc99', B:'#2b7de9', E:'#111111' },
     grid: [
       '...WWWWWW...',
@@ -54,7 +51,6 @@ var MARIO_CAST = [
     ]
   },
   {
-    name: 'Super Star',
     pal: { Y:'#ffd700', O:'#ff9f0a', E:'#111111' },
     grid: [
       '.....YY.....',
@@ -85,13 +81,11 @@ function renderMario(forceNext) {
       if (col) rects += '[rect x="' + x + '" y="' + y + '" width="1" height="1" fill="' + col + '"/]';
     }
   }
-  document.getElementById('mario-stage').innerHTML = htm(
-    '[svg class="mario-sprite" viewBox="0 0 12 12"]' + rects + '[/svg]' +
-    '[span class="mario-lbl"]' + ch.name + '[/span]'
-  );
+  document.getElementById('mario-stage').innerHTML = htm('[svg class="mario-sprite" viewBox="0 0 12 12"]' + rects + '[/svg]');
 }
 
 document.getElementById('mario-stage').onclick = function(e) {
   if (e && e.stopPropagation) e.stopPropagation();
   renderMario(true);
 };
+
