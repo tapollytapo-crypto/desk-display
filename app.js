@@ -3,14 +3,11 @@ var FUEL = [
   { n: 'Premium',  c: '70.68', g: '+2.90', p: '67.78', nx: '70.87', nxg: '+0.19', k: '#ff7b72' },
   { n: 'Diesel',   c: '83.84', g: '+1.30', p: '82.54', nx: '80.24', nxg: '-3.60', k: '#ffa500' }
 ];
-var PLACE_NAME = 'Tarlac City';
-var NIGHT_START = 20;
-var NIGHT_END = 6;
-var manualDim = null;
 
-function htm(s) {
-  return s.replace(/\[/g, String.fromCharCode(60)).replace(/\]/g, String.fromCharCode(62));
-}
+var PLACE_NAME = 'Tarlac City';
+var NIGHT_START = 20; // 8:00 PM (24-hour format)
+var NIGHT_END = 6;    // 6:00 AM (24-hour format)
+var manualDim = null;
 
 function checkNightMode() {
   var hr = new Date().getHours();
@@ -28,30 +25,28 @@ function renderTraffic() {
   var hr = new Date().getHours();
   var rush = (hr >= 7 && hr <= 9) || (hr >= 16 && hr <= 19);
   var mapUrl = 'https://www.google' + '.com' + '/maps/@15.4841,120.5701,16z/data=!5m1!1e1';
-  document.getElementById('traffic-bar').innerHTML = htm(
-    '[div class="trf-left"][span class="trf-dot" style="background:' + (rush ? '#ff7b72' : '#ffa500') + '"][/span]' +
-    '[span class="trf-title"]Agana Bridge:[/span]' +
-    '[span class="trf-note"]' + (rush ? 'Heavy rush-hour buildup' : 'Moderate flow') + ' &bull; Light vehicles only (Bailey Bridge)[/span][/div]' +
-    '[a class="trf-btn" href="' + mapUrl + '" target="_blank"]Live Map[/a]'
-  );
+  document.getElementById('traffic-bar').innerHTML =
+    '<div class="trf-left"><span class="trf-dot" style="background:' + (rush ? '#ff7b72' : '#ffa500') + '"></span>' +
+    '<span class="trf-title">Agana Bridge:</span>' +
+    '<span class="trf-note">' + (rush ? 'Heavy rush-hour buildup' : 'Moderate flow') + ' &bull; Light vehicles only (Bailey Bridge)</span></div>' +
+    '<a class="trf-btn" href="' + mapUrl + '" target="_blank">Live Map</a>';
 }
 
 function renderFuel() {
-  var ch = '[span class="fuel-tag fuel-tag-curr"]Current[/span]';
-  var ph = '[span class="fuel-tag"]Last Week[/span]';
-  var nh = '[span class="fuel-tag"]Next Week Est.[/span]';
+  var ch = '<span class="fuel-tag fuel-tag-curr">Current</span>';
+  var ph = '<span class="fuel-tag">Last Week</span>';
+  var nh = '<span class="fuel-tag">Next Week Est.</span>';
   for (var i = 0; i < FUEL.length; i++) {
     var f = FUEL[i];
-    var svg = '[svg viewBox="0 0 24 24" fill="none" stroke="' + f.k + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"][path d="M3 22V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/][path d="M1 22h16"/][path d="M15 10h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V9l-3-3"/][rect x="6" y="7" width="6" height="4"/][/svg]';
-    ch += '[div class="fuel-item"]' + svg + f.n + ' [span class="fuel-price"]&#8369;' + f.c + '[/span][span class="fuel-chg ' + (f.g.charAt(0) === '-' ? 'dn' : 'up') + '"](' + f.g + ')[/span][/div]';
-    ph += '[div class="fuel-item"]' + f.n + ' [span class="fuel-price"]&#8369;' + f.p + '[/span][/div]';
-    nh += '[div class="fuel-item"]' + f.n + ' [span class="fuel-price"]&#8369;' + f.nx + '[/span][span class="fuel-chg ' + (f.nxg.charAt(0) === '-' ? 'dn' : 'up') + '"](' + f.nxg + ')[/span][/div]';
+    var svg = '<svg viewBox="0 0 24 24" fill="none" stroke="' + f.k + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M1 22h16"/><path d="M15 10h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V9l-3-3"/><rect x="6" y="7" width="6" height="4"/></svg>';
+    ch += '<div class="fuel-item">' + svg + f.n + ' <span class="fuel-price">&#8369;' + f.c + '</span><span class="fuel-chg ' + (f.g.charAt(0) === '-' ? 'dn' : 'up') + '">(' + f.g + ')</span></div>';
+    ph += '<div class="fuel-item">' + f.n + ' <span class="fuel-price">&#8369;' + f.p + '</span></div>';
+    nh += '<div class="fuel-item">' + f.n + ' <span class="fuel-price">&#8369;' + f.nx + '</span><span class="fuel-chg ' + (f.nxg.charAt(0) === '-' ? 'dn' : 'up') + '">(' + f.nxg + ')</span></div>';
   }
-  document.getElementById('fuel-section').innerHTML = htm(
-    '[div class="fuel-row fuel-curr"]' + ch + '[/div]' +
-    '[div class="fuel-row fuel-sub"]' + ph + '[/div]' +
-    '[div class="fuel-row fuel-sub"]' + nh + '[/div]'
-  );
+  document.getElementById('fuel-section').innerHTML =
+    '<div class="fuel-row fuel-curr">' + ch + '</div>' +
+    '<div class="fuel-row fuel-sub">' + ph + '</div>' +
+    '<div class="fuel-row fuel-sub">' + nh + '</div>';
 }
 
 function updateClock() {
@@ -70,10 +65,10 @@ function fmtTime(s, sh) {
 
 function icon(c, day) {
   var o = 'viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
-  if (c <= 1) return day ? '[svg ' + o + ' stroke="#FFD700"][circle cx="12" cy="12" r="5"/][path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/][/svg]' : '[svg ' + o + ' stroke="#F4F6F0"][path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/][/svg]';
-  if (c <= 48) return '[svg ' + o + ' stroke="#B0C4DE"][path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/][/svg]';
-  if (c <= 82) return '[svg ' + o + ' stroke="#4DB8FF"][path d="M16 13v8M8 13v8M12 15v8M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"/][/svg]';
-  return '[svg ' + o + ' stroke="#FFA500"][path d="M19 16.9A5 5 0 0 0 18 7h-1.26a8 8 0 1 0-11.62 9"/][polyline points="13 11 9 17 15 17 11 23"/][/svg]';
+  if (c <= 1) return day ? '<svg ' + o + ' stroke="#FFD700"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>' : '<svg ' + o + ' stroke="#F4F6F0"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  if (c <= 48) return '<svg ' + o + ' stroke="#B0C4DE"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>';
+  if (c <= 82) return '<svg ' + o + ' stroke="#4DB8FF"><path d="M16 13v8M8 13v8M12 15v8M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"/></svg>';
+  return '<svg ' + o + ' stroke="#FFA500"><path d="M19 16.9A5 5 0 0 0 18 7h-1.26a8 8 0 1 0-11.62 9"/><polyline points="13 11 9 17 15 17 11 23"/></svg>';
 }
 
 function updateWeather() {
@@ -83,28 +78,25 @@ function updateWeather() {
   x.onreadystatechange = function() {
     if (x.readyState === 4 && x.status === 200) {
       var d = JSON.parse(x.responseText), o = 'viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
-      document.getElementById('weather').innerHTML = htm(
+      document.getElementById('weather').innerHTML =
         icon(d.current.weather_code, d.current.is_day) +
-        '[span]' + Math.round(d.current.temperature_2m) + '&deg;C[/span]' +
-        '[span class="green-div"]/[/span]' +
-        '[span class="place-txt"]' + PLACE_NAME + '[/span]'
-      );
-      document.getElementById('sun-box').innerHTML = htm(
-        '[div class="stat-line"][svg ' + o + ' stroke="#FFA500"][path d="M17 18a5 5 0 0 0-10 0M12 2v7M4.22 10.22l1.42 1.42M1 18h2M21 18h2M18.36 11.64l1.42-1.42M23 22H1"/][polyline points="8 6 12 2 16 6"/][/svg][span]' + fmtTime(d.daily.sunrise[0]) + '[/span][/div]' +
-        '[div class="stat-line"][svg ' + o + ' stroke="#FF6B6B"][path d="M17 18a5 5 0 0 0-10 0M12 9V2M4.22 10.22l1.42 1.42M1 18h2M21 18h2M18.36 11.64l1.42-1.42M23 22H1"/][polyline points="16 5 12 9 8 5"/][/svg][span]' + fmtTime(d.daily.sunset[0]) + '[/span][/div]'
-      );
+        '<span>' + Math.round(d.current.temperature_2m) + '&deg;C</span>' +
+        '<span class="green-div">/</span>' +
+        '<span class="place-txt">' + PLACE_NAME + '</span>';
+      document.getElementById('sun-box').innerHTML =
+        '<div class="stat-line"><svg ' + o + ' stroke="#FFA500"><path d="M17 18a5 5 0 0 0-10 0M12 2v7M4.22 10.22l1.42 1.42M1 18h2M21 18h2M18.36 11.64l1.42-1.42M23 22H1"/><polyline points="8 6 12 2 16 6"/></svg><span>' + fmtTime(d.daily.sunrise[0]) + '</span></div>' +
+        '<div class="stat-line"><svg ' + o + ' stroke="#FF6B6B"><path d="M17 18a5 5 0 0 0-10 0M12 9V2M4.22 10.22l1.42 1.42M1 18h2M21 18h2M18.36 11.64l1.42-1.42M23 22H1"/><polyline points="16 5 12 9 8 5"/></svg><span>' + fmtTime(d.daily.sunset[0]) + '</span></div>';
       var maxI = 0, minI = 0, ht = d.hourly.temperature_2m;
       for (var j = 1; j < 24; j++) { if (ht[j] > ht[maxI]) maxI = j; if (ht[j] < ht[minI]) minI = j; }
-      document.getElementById('hi-lo').innerHTML = htm(
-        '[div class="stat-line"]High [span class="hi-val"]' + Math.round(d.daily.temperature_2m_max[0]) + '&deg;[/span][span class="t-note"](' + fmtTime(d.hourly.time[maxI], true) + ')[/span][/div]' +
-        '[div class="stat-line"]Low [span class="lo-val"]' + Math.round(d.daily.temperature_2m_min[0]) + '&deg;[/span][span class="t-note"](' + fmtTime(d.hourly.time[minI], true) + ')[/span][/div]'
-      );
+      document.getElementById('hi-lo').innerHTML =
+        '<div class="stat-line">High <span class="hi-val">' + Math.round(d.daily.temperature_2m_max[0]) + '&deg;</span><span class="t-note">(' + fmtTime(d.hourly.time[maxI], true) + ')</span></div>' +
+        '<div class="stat-line">Low <span class="lo-val">' + Math.round(d.daily.temperature_2m_min[0]) + '&deg;</span><span class="t-note">(' + fmtTime(d.hourly.time[minI], true) + ')</span></div>';
       var sd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], h = '';
       for (var i = 1; i <= 5; i++) {
         var dp = d.daily.time[i].split('-'), dt = new Date(dp[0], dp[1] - 1, dp[2]);
-        h += '[div class="day-card"][div class="day-name"]' + sd[dt.getDay()] + '[/div]' + icon(d.daily.weather_code[i], 1) + '[div class="day-temps"]' + Math.round(d.daily.temperature_2m_max[i]) + '&deg; [span class="day-low"]/ ' + Math.round(d.daily.temperature_2m_min[i]) + '&deg;[/span][/div][/div]';
+        h += '<div class="day-card"><div class="day-name">' + sd[dt.getDay()] + '</div>' + icon(d.daily.weather_code[i], 1) + '<div class="day-temps">' + Math.round(d.daily.temperature_2m_max[i]) + '&deg; <span class="day-low">/ ' + Math.round(d.daily.temperature_2m_min[i]) + '&deg;</span></div></div>';
       }
-      document.getElementById('forecast').innerHTML = htm(h);
+      document.getElementById('forecast').innerHTML = h;
     }
   };
   x.send();
