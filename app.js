@@ -71,7 +71,7 @@ function pumpSvg(c) { return '[svg viewBox="0 0 24 24" fill="none" stroke="' + c
 
 function fmtCell(vS, pS) {
   var v = parseFloat(vS), p = pS ? parseFloat(pS) : v, d = v - p, col = d > 0.001 ? '#ff7b72' : (d < -0.001 ? '#7ee787' : '#ffffff');
-  return '[div class="ft-col" style="color:' + col + ';"]&#8369;' + vS + ((pS && Math.abs(d) > 0.001) ? '[span class="ft-chg" style="color:' + col + ';"](' + (d > 0 ? '+' : '') + d.toFixed(2) + ')[/span]' : '') + '[/div]';
+  return '[div class="ft-col" style="color:' + col + ';"]&#8369;' + vS + ((pS && Math.abs(diff) > 0.001) ? '[span class="ft-chg" style="color:' + col + ';"](' + (d > 0 ? '+' : '') + d.toFixed(2) + ')[/span]' : '') + '[/div]';
 }
 
 function renderFuel() {
@@ -85,10 +85,10 @@ function renderFuel() {
 
 function updateClock() {
   var d = new Date(), h = d.getHours(), m = d.getMinutes(), s = d.getSeconds();
-  document.getElementById('time').innerHTML = ((h % 12) || 12) + ':' + (m < 10 ? '0' + m : m) + ' ' + (h >= 12 ? 'PM' : 'AM');
+  document.getElementById('time').innerHTML = ((h % 12) || 12) + ':' + (m < 10 ? '0' + m : m);
   document.getElementById('date').innerHTML = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getDay()] + ', ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()] + ' ' + d.getDate();
-  if (m === 0 && s === 0) { manMode = null; manTrf = null; applyDisplayState(); renderTraffic(); renderExpress(); }
+  if (m === 0 && s === 0) { manMode = null; manTrf = null; applyDisplayState(); renderTraffic(); renderExpress(); renderMario(true); }
 }
 
-applyDisplayState(); renderTraffic(); renderExpress(); renderFuel(); updateClock(); updateWeather();
+applyDisplayState(); renderTraffic(); renderExpress(); renderFuel(); renderMario(false); updateClock(); updateWeather();
 setInterval(updateClock, 1000); setInterval(updateWeather, 900000); setInterval(renderTraffic, 900000); setInterval(shiftPixels, 180000);
