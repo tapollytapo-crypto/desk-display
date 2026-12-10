@@ -77,3 +77,10 @@ body.night-mode { opacity: 0.35; }
 .ex-al-hdr { font-size:1.8vw; color:#888; text-transform:uppercase; letter-spacing:1px; margin-bottom:1vh; font-weight:700; }
 .ex-al-item { display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; background:#13161b; border-left:4px solid #ffa500; padding:1.1vh 1.5vw; border-radius:6px; margin-bottom:1vh; font-size:1.95vw; color:#ddd; }
 .ex-al-tag { font-weight:700; color:#ffa500; margin-right:10px; text-transform:uppercase; font-size:1.6vw; }
+.bottom-row { display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; -webkit-justify-content:space-between; justify-content:space-between; width:94vw; }
+.btn-bar { display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; -webkit-justify-content:flex-end; justify-content:flex-end; }
+#mario-stage { display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; cursor:pointer; padding-left:0.5vw; }
+@-webkit-keyframes mario-hop { 0%, 100% { -webkit-transform: translateY(0px); } 50% { -webkit-transform: translateY(-7px); } }
+@keyframes mario-hop { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
+.mario-sprite { width:4.6vw; height:4.6vw; shape-rendering:crispEdges; -webkit-animation:mario-hop 0.75s ease-in-out infinite; animation:mario-hop 0.75s ease-in-out infinite; }
+.mario-lbl { font-size:1.55vw; color:#777; margin-left:10px; font-weight:600; }
