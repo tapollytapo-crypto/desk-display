@@ -60,12 +60,13 @@ function renderFuel() {
 }
 
 function updateClock() {
-  var d = new Date(), h = d.getHours(), m = d.getMinutes(), ap = h >= 12 ? 'PM' : 'AM';
-  document.getElementById('time').innerHTML = ((h % 12) || 12) + ':' + (m < 10 ? '0' + m : m) + ' ' + ap;
+  var d = new Date(), h = d.getHours(), m = d.getMinutes(), s = d.getSeconds(), ap = h >= 12 ? 'PM' : 'AM';
+  var vis = (s % 2 === 0) ? 'visible' : 'hidden';
+  document.getElementById('time').innerHTML = htm(((h % 12) || 12) + '[span style="visibility:' + vis + ';"]' + ':' + '[/span]' + (m < 10 ? '0' + m : m) + ' ' + ap);
   var days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   var mos = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   document.getElementById('date').innerHTML = days[d.getDay()] + ', ' + mos[d.getMonth()] + ' ' + d.getDate();
-  if (m === 0 && d.getSeconds() === 0) { manualDim = null; checkNightMode(); }
+  if (m === 0 && s === 0) { manualDim = null; checkNightMode(); }
 }
 
 function fmtTime(s, sh) {
