@@ -60,6 +60,10 @@
   </div>
   <div id="forecast"></div>
   <div id="fuel-section"></div>
-  <script src="app.js"></script>
+  <script>
+    var s = document.createElement('script');
+    s.src = 'app.js?t=' + new Date().getTime();
+    document.body.appendChild(s);
+  </script>
 </body>
 </html>
