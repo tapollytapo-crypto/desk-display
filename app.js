@@ -71,7 +71,7 @@ function pumpSvg(c) { return '[svg viewBox="0 0 24 24" fill="none" stroke="' + c
 
 function fmtCell(vS, pS) {
   var v = parseFloat(vS), p = pS ? parseFloat(pS) : v, d = v - p, col = d > 0.001 ? '#ff7b72' : (d < -0.001 ? '#7ee787' : '#ffffff');
-  return '[div class="ft-col" style="color:' + col + ';"]&#8369;' + vS + ((pS && Math.abs(diff) > 0.001) ? '[span class="ft-chg" style="color:' + col + ';"](' + (d > 0 ? '+' : '') + d.toFixed(2) + ')[/span]' : '') + '[/div]';
+  return '[div class="ft-col" style="color:' + col + ';"]&#8369;' + vS + ((pS && Math.abs(d) > 0.001) ? '[span class="ft-chg" style="color:' + col + ';"](' + (d > 0 ? '+' : '') + d.toFixed(2) + ')[/span]' : '') + '[/div]';
 }
 
 function renderFuel() {
