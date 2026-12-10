@@ -45,11 +45,11 @@ function renderFuel() {
     var currVal = parseFloat(f.c);
     var prevVal = parseFloat(f.p);
     var nextVal = parseFloat(f.nx);
-    var prevColor = currVal > prevVal ? '#ff7b72' : (currVal < prevVal ? '#7ee787' : '#aaa');
+    var currColor = currVal > prevVal ? '#ff7b72' : (currVal < prevVal ? '#7ee787' : '#ffffff');
     var nextColor = nextVal > currVal ? '#ff7b72' : (nextVal < currVal ? '#7ee787' : '#aaa');
     var svg = '[svg viewBox="0 0 24 24" fill="none" stroke="' + f.k + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"][path d="M3 22V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/][path d="M1 22h16"/][path d="M15 10h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V9l-3-3"/][rect x="6" y="7" width="6" height="4"/][/svg]';
-    ch += '[div class="fuel-item"]' + svg + f.n + ' [span class="fuel-price"]&#8369;' + f.c + '[/span][/div]';
-    ph += '[div class="fuel-item"]' + f.n + ' [span class="fuel-price" style="color:' + prevColor + ';"]&#8369;' + f.p + '[/span][/div]';
+    ch += '[div class="fuel-item"]' + svg + f.n + ' [span class="fuel-price" style="color:' + currColor + ';"]&#8369;' + f.c + '[/span][/div]';
+    ph += '[div class="fuel-item"]' + f.n + ' [span class="fuel-price" style="color:#aaa;"]&#8369;' + f.p + '[/span][/div]';
     nh += '[div class="fuel-item"]' + f.n + ' [span class="fuel-price" style="color:' + nextColor + ';"]&#8369;' + f.nx + '[/span][/div]';
   }
   document.getElementById('fuel-section').innerHTML = htm(
