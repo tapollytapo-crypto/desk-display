@@ -19,15 +19,18 @@
       <div id="hi-lo" class="side-col"></div>
     </div>
     <div id="forecast"></div>
-    <div class="btn-bar">
-      <button id="btn-to-express" class="nav-btn" style="color:#4db8ff;">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#4db8ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19L8 5M20 19L16 5M12 7v3M12 14v3"/></svg>
-        <span>NLEX / SCTEX</span>
-      </button>
-      <button id="btn-to-fuel" class="nav-btn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#ffa500" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M1 22h16"/><path d="M15 10h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V9l-3-3"/><rect x="6" y="7" width="6" height="4"/></svg>
-        <span>&#8369;</span>
-      </button>
+    <div class="bottom-row">
+      <div id="mario-stage" title="Tap to switch character"></div>
+      <div class="btn-bar">
+        <button id="btn-to-express" class="nav-btn" style="color:#4db8ff;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#4db8ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19L8 5M20 19L16 5M12 7v3M12 14v3"/></svg>
+          <span>NLEX / SCTEX</span>
+        </button>
+        <button id="btn-to-fuel" class="nav-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ffa500" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M1 22h16"/><path d="M15 10h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V9l-3-3"/><rect x="6" y="7" width="6" height="4"/></svg>
+          <span>&#8369;</span>
+        </button>
+      </div>
     </div>
   </div>
 
@@ -52,7 +55,7 @@
   <script>
     var t = new Date().getTime();
     document.getElementById('css-link').href = 'style.css?t=' + t;
-    var files = ['data.js', 'weather.js', 'app.js'], idx = 0;
+    var files = ['data.js', 'weather.js', 'mario.js', 'app.js'], idx = 0;
     function loadNext() {
       if (idx >= files.length) return;
       var s = document.createElement('script');
