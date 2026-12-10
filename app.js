@@ -6,22 +6,44 @@ var FUEL = [
 var PLACE_NAME = 'Tarlac City';
 var NIGHT_START = 20;
 var NIGHT_END = 6;
-var manualDim = null;
+var BLACKOUT_START = 1;
+var BLACKOUT_END = 17;
+var manualMode = null;
+var shiftStep = 0;
 
 function htm(s) {
   return s.replace(/\[/g, String.fromCharCode(60)).replace(/\]/g, String.fromCharCode(62));
 }
 
-function checkNightMode() {
-  var hr = new Date().getHours();
-  var isNight = (hr >= NIGHT_START || hr < NIGHT_END);
-  if (manualDim !== null) isNight = manualDim;
-  document.body.className = isNight ? 'night-mode' : '';
+function shiftPixels() {
+  var offsets = [[0, 0], [4, 2], [6, -2], [2, -4], [-4, -2], [-6, 2], [-2, 4]];
+  shiftStep = (shiftStep + 1) % offsets.length;
+  var pos = 'translate(' + offsets[shiftStep][0] + 'px, ' + offsets[shiftStep][1] + 'px)';
+  document.body.style.webkitTransform = pos;
+  document.body.style.transform = pos;
 }
 
-document.getElementById('time').onclick = function() {
-  manualDim = (document.body.className !== 'night-mode');
-  checkNightMode();
+function applyDisplayState() {
+  var hr = new Date().getHours();
+  var isBlackout = (BLACKOUT_START < BLACKOUT_END) ? (hr >= BLACKOUT_START && hr < BLACKOUT_END) : (hr >= BLACKOUT_START || hr < BLACKOUT_END);
+  var isNight = (hr >= NIGHT_START || hr < NIGHT_END);
+  var state = isBlackout ? 'blackout' : (isNight ? 'night' : 'day');
+  if (manualMode !== null) state = manualMode;
+  document.body.className = (state === 'night') ? 'night-mode' : '';
+  document.body.style.opacity = (state === 'blackout') ? '0' : '';
+}
+
+document.body.onclick = function() {
+  if (document.body.style.opacity === '0') {
+    manualMode = 'night';
+    applyDisplayState();
+  }
+};
+
+document.getElementById('time').onclick = function(e) {
+  if (e && e.stopPropagation) e.stopPropagation();
+  manualMode = (document.body.className !== 'night-mode') ? 'night' : 'day';
+  applyDisplayState();
 };
 
 function renderTraffic() {
@@ -66,7 +88,7 @@ function updateClock() {
   var days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   var mos = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   document.getElementById('date').innerHTML = days[d.getDay()] + ', ' + mos[d.getMonth()] + ' ' + d.getDate();
-  if (m === 0 && s === 0) { manualDim = null; checkNightMode(); }
+  if (m === 0 && s === 0) { manualMode = null; applyDisplayState(); }
 }
 
 function fmtTime(s, sh) {
@@ -116,7 +138,7 @@ function updateWeather() {
   x.send();
 }
 
-checkNightMode();
+applyDisplayState();
 renderTraffic();
 renderFuel();
 updateClock();
@@ -124,3 +146,4 @@ updateWeather();
 setInterval(updateClock, 1000);
 setInterval(updateWeather, 900000);
 setInterval(renderTraffic, 900000);
+setInterval(shiftPixels, 180000);
