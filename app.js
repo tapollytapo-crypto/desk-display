@@ -75,8 +75,10 @@ function updateClock() {
   document.getElementById('time').innerHTML = ((h % 12) || 12) + ':' + (m < 10 ? '0' + m : m);
   document.getElementById('day-txt').innerHTML = ['SUN','MON','TUE','WED','THU','FRI','SAT'][d.getDay()];
   document.getElementById('date-txt').innerHTML = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()] + ' ' + d.getDate();
-  if (m === 0 && s === 0) { manMode = null; manTrf = null; applyDisplayState(); renderTraffic(); renderExpress(); renderMrt(); renderFuel(); renderMario(true); }
+  var city = (typeof gpsCity !== 'undefined') ? gpsCity : 'Tarlac';
+  document.getElementById('greet-card').innerHTML = (h < 12 ? 'Good AM ' : 'Good PM ') + city;
+  if (m === 0 && s === 0) { manMode = null; manTrf = null; applyDisplayState(); renderTraffic(); renderExpress(); renderMrt(); renderFuel(); }
 }
 
-applyDisplayState(); renderTraffic(); renderExpress(); renderMrt(); renderFuel(); renderMario(false); updateClock(); updateWeather();
+applyDisplayState(); renderTraffic(); renderExpress(); renderMrt(); renderFuel(); updateClock(); updateWeather();
 setInterval(updateClock, 1000); setInterval(updateWeather, 900000); setInterval(renderTraffic, 900000); setInterval(shiftPixels, 180000);
