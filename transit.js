@@ -7,7 +7,7 @@ function getTrf() {
 }
 
 function trfCfg(st) {
-  return st === 'slow' ? { cls: 'trf-slow', col: '#ff7b72', lbl: 'Slow Flow' } : (st === 'mod' ? { cls: 'trf-mod', col: '#ffa500', lbl: 'Moderate Flow' } : { cls: 'trf-fast', col: '#7ee787', lbl: 'Fast Flow' });
+  return st === 'slow' ? { cls: 'trf-slow', col: '#ff7b72', lbl: 'Traffic!!!' } : (st === 'mod' ? { cls: 'trf-mod', col: '#ffa500', lbl: 'Banayad' } : { cls: 'trf-fast', col: '#7ee787', lbl: 'Maluwag' });
 }
 
 function renderTraffic() {
