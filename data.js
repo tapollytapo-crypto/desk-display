@@ -17,4 +17,4 @@ var PLACE = 'Tarlac City';
 var NIGHT_S = 20;
 var NIGHT_E = 6;
 var BLK_S = 1;
-var BLK_E = 17;
+var BLK_E = 5;
