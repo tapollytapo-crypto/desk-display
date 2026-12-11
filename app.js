@@ -4,10 +4,14 @@ function htm(s) { return s.replace(/\[/g, String.fromCharCode(60)).replace(/\]/g
 
 function showPage(name) {
   clearTimeout(retTimer);
-  document.getElementById('page-main').className = (name === 'main') ? 'page' : 'page hidden';
-  document.getElementById('page-fuel').className = (name === 'fuel') ? 'page' : 'page hidden';
-  document.getElementById('page-express').className = (name === 'express') ? 'page' : 'page hidden';
-  document.getElementById('page-mrt').className = (name === 'mrt') ? 'page' : 'page hidden';
+  var pages = ['main', 'fuel', 'express', 'mrt'];
+  for (var i = 0; i < pages.length; i++) {
+    var el = document.getElementById('page-' + pages[i]);
+    if (el) el.className = (pages[i] === name) ? 'page' : 'page hidden';
+  }
+  if (name === 'mrt' && typeof renderMrt === 'function') renderMrt();
+  if (name === 'express' && typeof renderExpress === 'function') renderExpress();
+  if (name === 'fuel' && typeof renderFuel === 'function') renderFuel();
   if (name !== 'main') retTimer = setTimeout(function() { showPage('main'); }, 120000);
 }
 
