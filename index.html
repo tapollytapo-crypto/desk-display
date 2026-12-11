@@ -16,14 +16,10 @@
         <div id="day-txt">---</div>
         <div id="date-txt">--- --</div>
       </div>
-      <div id="mid-stats">
-        <div id="sun-box"></div>
-        <div id="hi-lo"></div>
-      </div>
       <div id="time">--:--</div>
-      <div id="weather">Loading...</div>
+      <div id="weather" title="Tap for weather details">Loading...</div>
     </div>
-    <div id="greet-card">Good PM Tarlac</div>
+    <div id="greet-card">Good Afternoon Tarlac</div>
     <div id="forecast"></div>
     <div class="btn-bar">
       <button id="btn-to-mrt" class="nav-btn" style="color:#ffd700;">
@@ -39,6 +35,15 @@
         <span>&#8369;</span>
       </button>
     </div>
+  </div>
+
+  <div id="page-weather" class="page hidden">
+    <div class="pg-header">
+      <div id="w-pg-title" class="pg-title">Today's Weather Details</div>
+      <div class="pg-sub">Sun Times, Peak Temps &amp; Humidity</div>
+    </div>
+    <div id="weather-detail-body"></div>
+    <button id="btn-w-back" class="nav-btn back-btn">&larr; Back</button>
   </div>
 
   <div id="page-fuel" class="page hidden">
