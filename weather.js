@@ -30,15 +30,16 @@ function fetchPlaceName(lat, lon, done) {
 
 function fetchForecast(lat, lon) {
   var x = new XMLHttpRequest();
-  x.open('GET', 'https://api.open-meteo' + '.com' + '/v1/forecast?latitude=' + lat + '&longitude=' + lon + '&current=temperature_2m,weather_code,is_day&hourly=temperature_2m&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone=auto&forecast_days=6', true);
+  x.open('GET', 'https://api.open-meteo' + '.com' + '/v1/forecast?latitude=' + lat + '&longitude=' + lon + '&current=temperature_2m,relative_humidity_2m,weather_code,is_day&hourly=temperature_2m&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone=auto&forecast_days=6', true);
   x.onreadystatechange = function() {
     if (x.readyState === 4 && x.status === 200) {
       var d = JSON.parse(x.responseText), o = 'viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+      var hum = Math.round(d.current.relative_humidity_2m);
       document.getElementById('weather').innerHTML = htm(icon(d.current.weather_code, d.current.is_day) + '[span]' + Math.round(d.current.temperature_2m) + '&deg;C[/span][span class="green-div"]/[/span][span class="place-txt"]' + gpsPlace + '[/span]');
       document.getElementById('sun-box').innerHTML = htm('[div class="stat-line"][svg ' + o + ' stroke="#FFA500"][path d="M17 18a5 5 0 0 0-10 0M12 2v7M4.22 10.22l1.42 1.42M1 18h2M21 18h2M18.36 11.64l1.42-1.42M23 22H1"/][polyline points="8 6 12 2 16 6"/][/svg][span]' + fmtT(d.daily.sunrise[0]) + '[/span][/div][div class="stat-line"][svg ' + o + ' stroke="#FF6B6B"][path d="M17 18a5 5 0 0 0-10 0M12 9V2M4.22 10.22l1.42 1.42M1 18h2M21 18h2M18.36 11.64l1.42-1.42M23 22H1"/][polyline points="16 5 12 9 8 5"/][/svg][span]' + fmtT(d.daily.sunset[0]) + '[/span][/div]');
       var maxI = 0, minI = 0, ht = d.hourly.temperature_2m;
       for (var j = 1; j < 24; j++) { if (ht[j] > ht[maxI]) maxI = j; if (ht[j] < ht[minI]) minI = j; }
-      document.getElementById('hi-lo').innerHTML = htm('[div class="stat-line"]High [span class="hi-val"]' + Math.round(d.daily.temperature_2m_max[0]) + '&deg;[/span][span class="t-note"](' + fmtT(d.hourly.time[maxI], true) + ')[/span][/div][div class="stat-line"]Low [span class="lo-val"]' + Math.round(d.daily.temperature_2m_min[0]) + '&deg;[/span][span class="t-note"](' + fmtT(d.hourly.time[minI], true) + ')[/span][/div]');
+      document.getElementById('hi-lo').innerHTML = htm('[div class="stat-line"]High [span class="hi-val"]' + Math.round(d.daily.temperature_2m_max[0]) + '&deg;[/span][span class="t-note"](' + fmtT(d.hourly.time[maxI], true) + ')[/span][/div][div class="stat-line"]Low [span class="lo-val"]' + Math.round(d.daily.temperature_2m_min[0]) + '&deg;[/span][span class="t-note"](' + fmtT(d.hourly.time[minI], true) + ')[/span][/div][div class="stat-line"][svg ' + o + ' stroke="#4DB8FF"][path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/][/svg][span style="color:#4DB8FF;font-weight:700;"]' + hum + '%[/span][/div]');
       var sd = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], h = '';
       for (var i = 1; i <= 5; i++) {
         var dp = d.daily.time[i].split('-'), dt = new Date(dp[0], dp[1] - 1, dp[2]);
