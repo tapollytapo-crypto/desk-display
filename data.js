@@ -13,8 +13,15 @@ var EXPRESS_ALERTS = [
   { tag: 'Easytrip', col: '#4db8ff', msg: 'Ensure sufficient RFID balance before entering Tarlac / Luisita & Tipo toll plazas.' }
 ];
 
+var MRT_ALERTS = [
+  { tag: 'Schedule', col: '#7ee787', msg: 'First train departs North Ave at 4:30 AM & Taft Ave at 5:05 AM; last train at 10:30 PM.' },
+  { tag: 'Rush Hour', col: '#ff7b72', msg: 'Heavy platform queues expected 7:00–9:30 AM & 5:00–8:00 PM at North Ave, Cubao, Ayala & Taft.' },
+  { tag: 'Fare / Pay', col: '#ffd700', msg: 'Beep card, GCash QR, and contactless bank cards accepted at all 13 MRT-3 station turnstiles.' }
+];
+
 var PLACE = 'Tarlac City';
 var NIGHT_S = 20;
 var NIGHT_E = 6;
 var BLK_S = 1;
 var BLK_E = 5;
+
