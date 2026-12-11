@@ -86,3 +86,4 @@ body.night-mode { opacity: 0.35; }
 .ex-al-hdr { font-size:1.8vw; color:#888; text-transform:uppercase; letter-spacing:1px; margin-bottom:1vh; font-weight:700; }
 .ex-al-item { display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; background:#13161b; border-left:4px solid #ffa500; padding:1.1vh 1.5vw; border-radius:6px; margin-bottom:1vh; font-size:1.95vw; color:#ddd; }
 .ex-al-tag { font-weight:700; color:#ffa500; margin-right:10px; text-transform:uppercase; font-size:1.6vw; }
+#mrt-body { display:-webkit-flex; display:flex; -webkit-flex-direction:column; flex-direction:column; -webkit-justify-content:space-between; justify-content:space-between; width:94vw; -webkit-flex:1; flex:1; padding:1.5vh 0; }
