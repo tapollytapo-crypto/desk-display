@@ -4,7 +4,7 @@ function htm(s) { return s.replace(/\[/g, String.fromCharCode(60)).replace(/\]/g
 
 function showPage(name) {
   clearTimeout(retTimer);
-  var pages = ['main', 'fuel', 'express', 'mrt'];
+  var pages = ['main', 'weather', 'fuel', 'express', 'mrt'];
   for (var i = 0; i < pages.length; i++) {
     var el = document.getElementById('page-' + pages[i]);
     if (el) el.className = (pages[i] === name) ? 'page' : 'page hidden';
@@ -15,6 +15,8 @@ function showPage(name) {
   if (name !== 'main') retTimer = setTimeout(function() { showPage('main'); }, 120000);
 }
 
+document.getElementById('weather').onclick = function(e) { if (e && e.stopPropagation) e.stopPropagation(); showPage('weather'); };
+document.getElementById('btn-w-back').onclick = function(e) { if (e && e.stopPropagation) e.stopPropagation(); showPage('main'); };
 document.getElementById('btn-to-fuel').onclick = function(e) { if (e && e.stopPropagation) e.stopPropagation(); showPage('fuel'); };
 document.getElementById('btn-to-express').onclick = function(e) { if (e && e.stopPropagation) e.stopPropagation(); showPage('express'); };
 document.getElementById('btn-to-mrt').onclick = function(e) { if (e && e.stopPropagation) e.stopPropagation(); showPage('mrt'); };
@@ -76,7 +78,8 @@ function updateClock() {
   document.getElementById('day-txt').innerHTML = ['SUN','MON','TUE','WED','THU','FRI','SAT'][d.getDay()];
   document.getElementById('date-txt').innerHTML = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()] + ' ' + d.getDate();
   var city = (typeof gpsCity !== 'undefined') ? gpsCity : 'Tarlac';
-  document.getElementById('greet-card').innerHTML = (h < 12 ? 'Good AM ' : 'Good PM ') + city;
+  var greet = (h < 12) ? 'Good Morning ' : ((h < 18) ? 'Good Afternoon ' : 'Good Evening ');
+  document.getElementById('greet-card').innerHTML = greet + city;
   if (m === 0 && s === 0) { manMode = null; manTrf = null; applyDisplayState(); renderTraffic(); renderExpress(); renderMrt(); renderFuel(); }
 }
 
