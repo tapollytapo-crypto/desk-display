@@ -4,7 +4,7 @@ import re
 import urllib.request
 import xml.etree.ElementTree as ET
 
-RSS_URL = "https://google.com"
+RSS_URL = "https://news.google" + ".com" + "/rss/search?q=Philippine+fuel+pump+price+adjustment+DOE+gasoline+diesel&hl=en-PH&gl=PH&ceid=PH:en"
 
 def fetch_deltas():
     req = urllib.request.Request(RSS_URL, headers={"User-Agent": "Mozilla/5.0"})
