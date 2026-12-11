@@ -26,6 +26,10 @@
     </div>
     <div id="forecast"></div>
     <div class="btn-bar">
+      <button id="btn-to-mrt" class="nav-btn" style="color:#ffd700;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ffd700" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="16" rx="2"/><path d="M4 11h16M12 3v8M8 19l-2 3M16 19l2 3"/><circle cx="8" cy="15" r="1"/><circle cx="16" cy="15" r="1"/></svg>
+        <span>MRT-3</span>
+      </button>
       <button id="btn-to-express" class="nav-btn" style="color:#4db8ff;">
         <svg viewBox="0 0 24 24" fill="none" stroke="#4db8ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19L8 5M20 19L16 5M12 7v3M12 14v3"/></svg>
         <span>NLEX / SCTEX</span>
@@ -55,10 +59,19 @@
     <button id="btn-exp-back" class="nav-btn back-btn">&larr; Back</button>
   </div>
 
+  <div id="page-mrt" class="page hidden">
+    <div class="pg-header">
+      <div class="pg-title">DOTr MRT-3 Status &amp; Updates</div>
+      <div class="pg-sub">North Ave &harr; Taft Ave &bull; EDSA Line</div>
+    </div>
+    <div id="mrt-body"></div>
+    <button id="btn-mrt-back" class="nav-btn back-btn">&larr; Back</button>
+  </div>
+
   <script>
     var t = new Date().getTime();
     document.getElementById('css-link').href = 'style.css?t=' + t;
-    var files = ['data.js', 'weather.js', 'mario.js', 'app.js'], idx = 0;
+        var files = ['data.js', 'weather.js', 'mario.js', 'transit.js', 'app.js'], idx = 0;
     function loadNext() {
       if (idx >= files.length) return;
       var s = document.createElement('script');
