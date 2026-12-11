@@ -16,14 +16,14 @@
         <div id="day-txt">---</div>
         <div id="date-txt">--- --</div>
       </div>
+      <div id="mid-stats">
+        <div id="sun-box"></div>
+        <div id="hi-lo"></div>
+      </div>
       <div id="time">--:--</div>
-      <div id="mario-stage" title="Tap to switch character"></div>
+      <div id="weather">Loading...</div>
     </div>
-    <div id="weather-row">
-      <div id="sun-box" class="side-col"></div>
-      <div id="weather">Loading weather...</div>
-      <div id="hi-lo" class="side-col"></div>
-    </div>
+    <div id="greet-card">Good PM Tarlac</div>
     <div id="forecast"></div>
     <div class="btn-bar">
       <button id="btn-to-mrt" class="nav-btn" style="color:#ffd700;">
@@ -71,7 +71,7 @@
   <script>
     var t = new Date().getTime();
     document.getElementById('css-link').href = 'style.css?t=' + t;
-        var files = ['data.js', 'weather.js', 'mario.js', 'transit.js', 'app.js'], idx = 0;
+    var files = ['data.js', 'weather.js', 'transit.js', 'app.js'], idx = 0;
     function loadNext() {
       if (idx >= files.length) return;
       var s = document.createElement('script');
