@@ -1,10 +1,10 @@
 var FUEL_HISTORY = [
-  { date: 'Dec 15, 2026', tag: 'Current', type: 'curr', u: '68.76', p: '70.68', d: '79.54' },
+  { date: 'Dec 22, 2026', tag: 'Current', type: 'curr', u: '67.16', p: '69.08', d: '79.54' },
+  { date: 'Dec 15, 2026', tag: '', type: 'past', u: '68.76', p: '70.68', d: '79.54' },
   { date: 'Dec 8, 2026', tag: '', type: 'past', u: '68.76', p: '70.68', d: '83.84' },
   { date: 'Dec 1, 2026', tag: '', type: 'past', u: '65.86', p: '67.78', d: '82.54' },
   { date: 'Nov 24, 2026', tag: '', type: 'past', u: '66.06', p: '67.98', d: '82.74' },
-  { date: 'Nov 17, 2026', tag: '', type: 'past', u: '64.86', p: '66.78', d: '81.24' },
-  { date: 'Nov 10, 2026', tag: '', type: 'past', u: '64.36', p: '66.28', d: '80.04' }
+  { date: 'Nov 17, 2026', tag: '', type: 'past', u: '64.86', p: '66.78', d: '81.24' }
 ];
 
 var EXPRESS_ALERTS = [
